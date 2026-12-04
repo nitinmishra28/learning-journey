@@ -62,14 +62,14 @@ These layers contain:
 
 For example, consider a weight matrix:
 
-\[
+$$
 W =
 \begin{bmatrix}
 1.25 & 2.45 & 3.67 \\
 4.12 & 5.34 & 6.78 \\
 7.23 & 8.45 & 9.12
 \end{bmatrix}
-\]
+$$
 
 Every numerical value in this matrix requires memory.
 
@@ -97,25 +97,25 @@ Suppose each parameter is stored using 32 bits (FP32).
 
 Memory required:
 
-\[
+$$
 70 \text{ billion} \times 32 \text{ bits}
-\]
+$$
 
 Since:
 
-\[
+$$
 8 \text{ bits} = 1 \text{ byte}
-\]
+$$
 
 Therefore:
 
-\[
+$$
 \frac{70 \times 10^9 \times 32}{8}
-\]
+$$
 
-\[
+$$
 = 280 \text{ GB}
-\]
+$$
 
 So, storing 70 billion parameters using FP32 requires approximately 280 GB of memory for weights alone.
 
@@ -132,25 +132,25 @@ A normal laptop with 16 GB or 32 GB RAM cannot directly accommodate such a model
 
 If we convert FP32 weights into INT8:
 
-\[
+$$
 70 \times 10^9 \times 1 \text{ byte}
-\]
+$$
 
-\[
+$$
 = 70 \text{ GB}
-\]
+$$
 
 Now, memory consumption is reduced from approximately 280 GB to 70 GB.
 
 If we use 4-bit quantization:
 
-\[
+$$
 \frac{70 \times 10^9 \times 4}{8}
-\]
+$$
 
-\[
+$$
 = 35 \text{ GB}
-\]
+$$
 
 This is why quantization is extremely useful when working with large models.
 
@@ -243,11 +243,11 @@ It can have only two possible values:
 
 For model memory calculations, we commonly use:
 
-\[
+$$
 \text{Memory in Bytes}
 =
 \frac{\text{Number of Parameters} \times \text{Bits per Parameter}}{8}
-\]
+$$
 
 ## 4.2 What is Floating Point?
 
@@ -330,9 +330,9 @@ If stored in FP32, the computer uses:
 
 Total:
 
-\[
+$$
 1 + 8 + 23 = 32 \text{ bits}
-\]
+$$
 
 ### Memory Calculation
 
@@ -340,13 +340,13 @@ Suppose an LLM contains 1 billion parameters.
 
 If each parameter uses FP32:
 
-\[
+$$
 1,000,000,000 \times 4 \text{ bytes}
-\]
+$$
 
-\[
+$$
 = 4 \text{ GB}
-\]
+$$
 
 Therefore, approximately 4 GB is required just to store the weights.
 
@@ -399,15 +399,15 @@ Suppose a model contains 1 billion parameters.
 
 FP32:
 
-\[
+$$
 1B \times 4 = 4 \text{ GB}
-\]
+$$
 
 FP16:
 
-\[
+$$
 1B \times 2 = 2 \text{ GB}
-\]
+$$
 
 Therefore, FP16 reduces weight storage by approximately 50%.
 
@@ -482,25 +482,25 @@ It uses 8 bits and does not support negative numbers.
 
 Its range is:
 
-\[
+$$
 0 \text{ to } 255
-\]
+$$
 
 Why 255?
 
 An 8-bit value has:
 
-\[
+$$
 2^8 = 256
-\]
+$$
 
 possible combinations.
 
 Therefore:
 
-\[
+$$
 0 \text{ to } 255
-\]
+$$
 
 Total number of values = 256.
 
@@ -528,15 +528,15 @@ It supports both positive and negative values.
 
 Its range is:
 
-\[
+$$
 -128 \text{ to } 127
-\]
+$$
 
 Total possible values:
 
-\[
+$$
 2^8 = 256
-\]
+$$
 
 ### Difference Between INT8 and UINT8
 
@@ -599,15 +599,15 @@ We want to convert these values into UINT8.
 
 UINT8 supports only:
 
-\[
+$$
 0 \text{ to } 255
-\]
+$$
 
 But our original values range from:
 
-\[
+$$
 0 \text{ to } 1000
-\]
+$$
 
 Therefore, we need a mathematical mapping between these two ranges.
 
@@ -626,19 +626,19 @@ Scale determines how much the original floating-point range is compressed or exp
 
 Formula:
 
-\[
+$$
 S =
 \frac{X_{\max}-X_{\min}}
 {Q_{\max}-Q_{\min}}
-\]
+$$
 
 Where:
 
-- \(S\) = Scale Factor
-- \(X_{\max}\) = Maximum original value
-- \(X_{\min}\) = Minimum original value
-- \(Q_{\max}\) = Maximum quantized value
-- \(Q_{\min}\) = Minimum quantized value
+- `S` = Scale Factor
+- `X_max` = Maximum original value
+- `X_min` = Minimum original value
+- `Q_max` = Maximum quantized value
+- `Q_min` = Minimum quantized value
 
 ## 10.2 Zero Point
 
@@ -678,110 +678,110 @@ The values are distributed approximately symmetrically around zero.
 
 ### Symmetric Quantization Formula
 
-For a signed integer range with maximum magnitude \(Q_{\max}\):
+For a signed integer range with maximum magnitude `Q_max`:
 
-\[
+$$
 S = \frac{\max(|X_{\min}|, |X_{\max}|)}{Q_{\max}}
-\]
+$$
 
 The zero point is:
 
-\[
+$$
 Z = 0
-\]
+$$
 
 Quantization:
 
-\[
+$$
 q = \text{round}\left(\frac{x}{S}\right)
-\]
+$$
 
 Dequantization:
 
-\[
+$$
 \hat{x} = q \times S
-\]
+$$
 
 Here:
 
-- \(x\) = Original floating-point value
-- \(q\) = Quantized integer value
-- \(\hat{x}\) = Reconstructed floating-point approximation
+- `x` = Original floating-point value
+- `q` = Quantized integer value
+- `x_hat` = Reconstructed floating-point approximation
 
 ## 11.1 Worked Example: Symmetric Quantization
 
 Consider the following original range:
 
-\[
+$$
 X_{\min}=0
-\]
+$$
 
-\[
+$$
 X_{\max}=1000
-\]
+$$
 
 Target range:
 
-\[
+$$
 Q_{\min}=0
-\]
+$$
 
-\[
+$$
 Q_{\max}=255
-\]
+$$
 
 This example maps a non-negative range into UINT8.
 
 ### Step 1: Calculate Scale
 
-\[
+$$
 S =
 \frac{1000-0}{255-0}
-\]
+$$
 
-\[
+$$
 S = \frac{1000}{255}
-\]
+$$
 
-\[
+$$
 S \approx 3.92
-\]
+$$
 
 ### Step 2: Calculate Zero Point
 
 Since the minimum original value is zero and the target minimum is zero:
 
-\[
+$$
 Z=0
-\]
+$$
 
 ### Step 3: Quantize a Value
 
 Suppose:
 
-\[
+$$
 x=250
-\]
+$$
 
 Formula:
 
-\[
+$$
 q = \text{round}\left(\frac{x}{S}\right)
-\]
+$$
 
 Putting the values:
 
-\[
+$$
 q = \text{round}\left(\frac{250}{3.92}\right)
-\]
+$$
 
-\[
+$$
 q = \text{round}(63.77)
-\]
+$$
 
-\[
+$$
 \boxed{q=64}
-\]
+$$
 
 Therefore:
 
@@ -794,17 +794,17 @@ Quantized Value = 64
 
 To approximately recover the original value:
 
-\[
+$$
 \hat{x}=q \times S
-\]
+$$
 
-\[
+$$
 \hat{x}=64 \times 3.92
-\]
+$$
 
-\[
+$$
 \hat{x}=250.88
-\]
+$$
 
 Original value:
 
@@ -849,15 +849,15 @@ Therefore, asymmetric quantization uses a Zero Point to shift the range.
 
 Suppose we want to map:
 
-\[
+$$
 [-20,1000]
-\]
+$$
 
 Into:
 
-\[
+$$
 [0,255]
-\]
+$$
 
 UINT8 cannot directly store negative values.
 
@@ -867,26 +867,26 @@ Therefore, we shift the original range so that the minimum value maps to zero.
 
 Scale:
 
-\[
+$$
 S =
 \frac{X_{\max}-X_{\min}}
 {Q_{\max}-Q_{\min}}
-\]
+$$
 
 Zero Point:
 
-\[
+$$
 Z =
 \text{round}\left(
 Q_{\min}-\frac{X_{\min}}{S}
 \right)
-\]
+$$
 
 The Zero Point is then constrained to the valid quantized range.
 
 Quantization:
 
-\[
+$$
 q =
 \text{clip}
 \left(
@@ -894,13 +894,13 @@ q =
 Q_{\min},
 Q_{\max}
 \right)
-\]
+$$
 
 Dequantization:
 
-\[
+$$
 \hat{x} = S(q-Z)
-\]
+$$
 
 Here, `clip` ensures that the quantized value stays inside the valid integer range.
 
@@ -908,61 +908,61 @@ Here, `clip` ensures that the quantized value stays inside the valid integer ran
 
 Original range:
 
-\[
+$$
 X_{\min}=-20
-\]
+$$
 
-\[
+$$
 X_{\max}=1000
-\]
+$$
 
 Target UINT8 range:
 
-\[
+$$
 Q_{\min}=0
-\]
+$$
 
-\[
+$$
 Q_{\max}=255
-\]
+$$
 
 ### Step 1: Calculate Scale
 
-\[
+$$
 S =
 \frac{1000-(-20)}{255-0}
-\]
+$$
 
-\[
+$$
 S=\frac{1020}{255}
-\]
+$$
 
-\[
+$$
 \boxed{S=4}
-\]
+$$
 
 ### Step 2: Calculate Zero Point
 
 Formula:
 
-\[
+$$
 Z =
 Q_{\min}-\frac{X_{\min}}{S}
-\]
+$$
 
 Putting the values:
 
-\[
+$$
 Z=0-\frac{-20}{4}
-\]
+$$
 
-\[
+$$
 Z=0+5
-\]
+$$
 
-\[
+$$
 \boxed{Z=5}
-\]
+$$
 
 This means:
 
@@ -976,43 +976,43 @@ Original Value 1000 maps to UINT8 value 255.
 
 Suppose:
 
-\[
+$$
 x=100
-\]
+$$
 
 Formula:
 
-\[
+$$
 q =
 \text{round}\left(\frac{x}{S}\right)+Z
-\]
+$$
 
-\[
+$$
 q =
 \text{round}\left(\frac{100}{4}\right)+5
-\]
+$$
 
-\[
+$$
 q=25+5
-\]
+$$
 
-\[
+$$
 \boxed{q=30}
-\]
+$$
 
 ### Step 4: Dequantization
 
-\[
+$$
 \hat{x}=S(q-Z)
-\]
+$$
 
-\[
+$$
 \hat{x}=4(30-5)
-\]
+$$
 
-\[
+$$
 \hat{x}=100
-\]
+$$
 
 The original value is recovered exactly in this particular example.
 
@@ -1244,56 +1244,56 @@ This difference is called Quantization Error.
 
 Formula:
 
-\[
+$$
 \text{Quantization Error}=x-\hat{x}
-\]
+$$
 
 Where:
 
-- \(x\) = Original value
-- \(\hat{x}\) = Reconstructed value
+- `x` = Original value
+- `x_hat` = Reconstructed value
 
 ### Example
 
 Original value:
 
-\[
+$$
 x=250
-\]
+$$
 
 Quantized value:
 
-\[
+$$
 q=64
-\]
+$$
 
 Scale:
 
-\[
+$$
 S=3.92
-\]
+$$
 
 Reconstructed value:
 
-\[
+$$
 \hat{x}=64 \times 3.92
-\]
+$$
 
-\[
+$$
 \hat{x}=250.88
-\]
+$$
 
 Quantization error:
 
-\[
+$$
 250-250.88=-0.88
-\]
+$$
 
 Absolute quantization error:
 
-\[
+$$
 |-0.88|=0.88
-\]
+$$
 
 Therefore, the reconstructed value is slightly different from the original value.
 
@@ -1377,9 +1377,9 @@ LLMs contain billions of parameters. Storing all parameters in FP32 requires sig
 
 FP32 uses 32 bits or 4 bytes per parameter.
 
-\[
+$$
 1B \times 4 = 4GB
-\]
+$$
 
 Approximately 4 GB of weight storage is required.
 
@@ -1407,11 +1407,11 @@ Calibration is the process of determining the appropriate scale and zero point t
 
 Scale Factor determines the relationship between the original floating-point range and the quantized integer range.
 
-\[
+$$
 S =
 \frac{X_{\max}-X_{\min}}
 {Q_{\max}-Q_{\min}}
-\]
+$$
 
 ## Q8. What is a Zero Point?
 
@@ -1490,57 +1490,57 @@ Quantization is one technique used for model compression by reducing numerical p
 
 **Memory Calculation**
 
-\[
+$$
 \text{Memory (Bytes)}
 =
 \frac{\text{Parameters} \times \text{Bits per Parameter}}{8}
-\]
+$$
 
 **Scale Factor**
 
-\[
+$$
 S =
 \frac{X_{\max}-X_{\min}}
 {Q_{\max}-Q_{\min}}
-\]
+$$
 
 **Symmetric Quantization**
 
-\[
+$$
 q=\text{round}\left(\frac{x}{S}\right)
-\]
+$$
 
 **Asymmetric Zero Point**
 
-\[
+$$
 Z =
 \text{round}\left(
 Q_{\min}-\frac{X_{\min}}{S}
 \right)
-\]
+$$
 
 **Asymmetric Quantization**
 
-\[
+$$
 q =
 \text{clip}\left(
 \text{round}\left(\frac{x}{S}\right)+Z,
 Q_{\min},
 Q_{\max}
 \right)
-\]
+$$
 
 **Dequantization**
 
-\[
+$$
 \hat{x}=S(q-Z)
-\]
+$$
 
 **Quantization Error**
 
-\[
+$$
 \text{Error}=x-\hat{x}
-\]
+$$
 
 ---
 
